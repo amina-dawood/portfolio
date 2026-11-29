@@ -8,7 +8,7 @@ Open `index.html` in a browser. Keep `style.css`, `script.js` and `assets/` alon
 
 ## Add project screenshots
 
-Export each screenshot as WebP and replace the one-pixel file at the matching path below. Use dummy or fully redacted examples. Check that no real bill, name, address or account number is visible.
+Export each screenshot as WebP and save it at the matching path below. Use dummy or fully redacted examples. Check that no real bill, name, address or account number is visible.
 
 | Project | Image path |
 | --- | --- |
@@ -18,17 +18,11 @@ Export each screenshot as WebP and replace the one-pixel file at the matching pa
 | AI Meeting Scheduler | `assets/images/ai-meeting-scheduler.webp` |
 | RAG Knowledge Base Assistant | `assets/images/rag-knowledge-base-assistant.webp` |
 
-Reload the page and scroll to the project. Its image replaces the labeled placeholder. In `index.html`, update that project's `data-alt` to describe the screenshot you added.
+For cards with a placeholder, replace the one-pixel file and update the figure's `data-alt` in `index.html`. For cards that already show a screenshot, update the image's `alt`, `width` and `height` if you replace it. Reload the page to check the result.
 
 ## Add project and profile links
 
-In `index.html`, find the project title or contact link you want to update.
-
-- For a project's **GitHub** button, replace `href="#"` on its `data-placeholder` link with the full HTTPS repository URL.
-- For **Demo video**, set the `data-demo` link's `href` to the full HTTPS video URL. Keep the `hidden` attribute. The script shows the button once it has a video link.
-- For **Upwork** and **LinkedIn**, replace each contact link's `href="#"` with the corresponding HTTPS profile URL.
-
-Save and reload to check the links.
+In `index.html`, find the `<!-- enable when link is ready -->` comment next to the GitHub, Demo video, Upwork or LinkedIn link you want to use. Replace just the `#` in its `href` with the full HTTPS URL. The button appears automatically. Save and reload to check it.
 
 ## Deploy on GitHub Pages
 

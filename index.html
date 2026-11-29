@@ -131,6 +131,18 @@
               <p>Reading figures from bill photos and checking the totals takes manual work. Personal details need to stay out of the results.</p>
               <h4 class="project-label">What I built</h4>
               <p>I built a command-line tool for photos and scans of K-Electric, LESCO and IESCO bills. It extracts readings, charges, taxes, dates and payable amounts into schema-valid JSON and leaves out personal identifiers.</p>
+              <h4 class="project-label" id="bill-sample-label">Sample output</h4>
+              <figure class="sample-output" aria-labelledby="bill-sample-label">
+                <pre><code>{
+  "bill_type": "electricity",
+  "billing_month": "2099-01",
+  "units_consumed": 10,
+  "current_charges": 100,
+  "taxes": 5,
+  "payable_amount": 105
+}</code></pre>
+                <figcaption>Dummy data for illustration</figcaption>
+              </figure>
               <details class="case-details">
                 <summary>How the decoder checks its work</summary>
                 <p>It reads each bill twice in parallel. A separate model call resolves disagreements. If readings do not match units, or charges plus taxes do not match the current bill, it reads the bill again.</p>
@@ -143,11 +155,13 @@
                 <li>JSON schema validation</li>
               </ul>
               <div class="project-links">
-                <a class="project-link" data-placeholder href="#" aria-disabled="true" tabindex="-1" title="Repository link coming soon" aria-label="GitHub repository for Utility Bill Decoder">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for Utility Bill Decoder">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <a class="project-link" data-demo href="#" hidden aria-label="Demo video for Utility Bill Decoder">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-demo href="#" aria-label="Demo video for Utility Bill Decoder">
                   <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
                   Demo video
                 </a>
@@ -184,11 +198,13 @@
                 <li>n8n</li>
               </ul>
               <div class="project-links">
-                <a class="project-link" data-placeholder href="#" aria-disabled="true" tabindex="-1" title="Repository link coming soon" aria-label="GitHub repository for General QA Agent">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for General QA Agent">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <a class="project-link" data-demo href="#" hidden aria-label="Demo video for General QA Agent">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-demo href="#" aria-label="Demo video for General QA Agent">
                   <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
                   Demo video
                 </a>
@@ -197,17 +213,16 @@
           </article>
 
           <article class="project-card" id="lead-intelligence-workflow" aria-labelledby="lead-intelligence-workflow-title">
-            <figure class="project-visual" data-screenshot="assets/images/lead-intelligence-workflow.webp" data-alt="n8n workflow for qualifying form submissions and analyzing support tickets.">
-              <div class="screenshot-placeholder">
-                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
-                <span>Add screenshot: n8n lead workflow</span>
-                <code>assets/images/lead-intelligence-workflow.webp</code>
-              </div>
+            <figure class="project-visual has-screenshot">
+              <a href="assets/images/lead-intelligence-workflow.webp" aria-label="Open the full Lead Intelligence Workflow screenshot">
+                <img class="lead-preview" src="assets/images/lead-intelligence-workflow.webp" width="1321" height="198"
+                     loading="lazy" decoding="async" alt="A form enters the lead pipeline, where a model qualifies it before Airtable and support history steps.">
+              </a>
             </figure>
             <div class="project-content">
               <h3 id="lead-intelligence-workflow-title">Lead Intelligence Workflow</h3>
               <h4 class="project-label">Problem</h4>
-              <p>Incoming leads and support tickets both need review.</p>
+              <p>A business gets form submissions and support tickets all day, and someone has to read each one to decide what matters.</p>
               <h4 class="project-label">What I built</h4>
               <p>An n8n pipeline qualifies form submissions and analyzes support tickets. I tested it on 20 to 30 records per run.</p>
               <h4 class="project-label">Tools</h4>
@@ -217,11 +232,13 @@
                 <li>Airtable</li>
               </ul>
               <div class="project-links">
-                <a class="project-link" data-placeholder href="#" aria-disabled="true" tabindex="-1" title="Repository link coming soon" aria-label="GitHub repository for Lead Intelligence Workflow">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for Lead Intelligence Workflow">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <a class="project-link" data-demo href="#" hidden aria-label="Demo video for Lead Intelligence Workflow">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-demo href="#" aria-label="Demo video for Lead Intelligence Workflow">
                   <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
                   Demo video
                 </a>
@@ -230,12 +247,11 @@
           </article>
 
           <article class="project-card" id="ai-meeting-scheduler" aria-labelledby="ai-meeting-scheduler-title">
-            <figure class="project-visual" data-screenshot="assets/images/ai-meeting-scheduler.webp" data-alt="Meeting scheduler workflow connecting a calendar conflict check, Google Meet event creation and Airtable sync.">
-              <div class="screenshot-placeholder">
-                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
-                <span>Add screenshot: scheduling workflow</span>
-                <code>assets/images/ai-meeting-scheduler.webp</code>
-              </div>
+            <figure class="project-visual has-screenshot">
+              <a href="assets/images/ai-meeting-scheduler.webp" aria-label="Open the full AI Meeting Scheduler screenshot">
+                <img class="scheduler-preview" src="assets/images/ai-meeting-scheduler.webp" width="1258" height="243"
+                     loading="lazy" decoding="async" alt="A calendar check branches to an alternative slot or to event creation, a Meet link and an Airtable record.">
+              </a>
             </figure>
             <div class="project-content">
               <h3 id="ai-meeting-scheduler-title">AI Meeting Scheduler</h3>
@@ -251,11 +267,13 @@
                 <li>Airtable</li>
               </ul>
               <div class="project-links">
-                <a class="project-link" data-placeholder href="#" aria-disabled="true" tabindex="-1" title="Repository link coming soon" aria-label="GitHub repository for AI Meeting Scheduler">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for AI Meeting Scheduler">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <a class="project-link" data-demo href="#" hidden aria-label="Demo video for AI Meeting Scheduler">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-demo href="#" aria-label="Demo video for AI Meeting Scheduler">
                   <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
                   Demo video
                 </a>
@@ -264,12 +282,11 @@
           </article>
 
           <article class="project-card" id="rag-knowledge-base-assistant" aria-labelledby="rag-knowledge-base-assistant-title">
-            <figure class="project-visual" data-screenshot="assets/images/rag-knowledge-base-assistant.webp" data-alt="Knowledge base workflow for finding relevant passages across 10 FAQ documents.">
-              <div class="screenshot-placeholder">
-                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
-                <span>Add screenshot: FAQ retrieval workflow</span>
-                <code>assets/images/rag-knowledge-base-assistant.webp</code>
-              </div>
+            <figure class="project-visual has-screenshot">
+              <a href="assets/images/rag-knowledge-base-assistant.webp" aria-label="Open the full RAG Knowledge Base Assistant screenshot">
+                <img src="assets/images/rag-knowledge-base-assistant.webp" width="630" height="222"
+                     loading="lazy" decoding="async" alt="A chat trigger feeds a question-answering chain connected to an OpenAI model, a vector store retriever and embeddings.">
+              </a>
             </figure>
             <div class="project-content">
               <h3 id="rag-knowledge-base-assistant-title">RAG Knowledge Base Assistant</h3>
@@ -284,11 +301,13 @@
                 <li>vector store</li>
               </ul>
               <div class="project-links">
-                <a class="project-link" data-placeholder href="#" aria-disabled="true" tabindex="-1" title="Repository link coming soon" aria-label="GitHub repository for RAG Knowledge Base Assistant">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for RAG Knowledge Base Assistant">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <a class="project-link" data-demo href="#" hidden aria-label="Demo video for RAG Knowledge Base Assistant">
+                <!-- enable when link is ready -->
+                <a class="project-link" data-demo href="#" aria-label="Demo video for RAG Knowledge Base Assistant">
                   <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
                   Demo video
                 </a>
@@ -318,7 +337,12 @@
           <div class="experience-list">
             <article class="experience-item">
               <div class="job-mark"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
-              <div><h3>Software Engineering Intern, AI Automation</h3><p>Magnetar Solutions</p><p class="date">June 2026 to September 2026</p></div>
+              <div>
+                <h3>Software Engineering Intern, AI Automation</h3>
+                <p>Magnetar Solutions</p>
+                <p class="date">June 2026 to September 2026</p>
+                <p>Built n8n workflows connecting OpenAI, Google Calendar, Airtable, Gmail, Discord and REST APIs.</p>
+              </div>
             </article>
             <article class="experience-item">
               <div class="job-mark"><svg class="icon" aria-hidden="true"><use href="#i-study"/></svg></div>
@@ -349,8 +373,10 @@
           <a class="email-link" href="mailto:amna09872@gmail.com">amna09872@gmail.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <div class="social-links">
             <a href="https://github.com/amina-dawood">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <a href="#" data-placeholder aria-disabled="true" tabindex="-1" title="Upwork profile link coming soon">Upwork <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <a href="#" data-placeholder aria-disabled="true" tabindex="-1" title="LinkedIn profile link coming soon">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <!-- enable when link is ready -->
+            <a href="#" data-placeholder>Upwork <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <!-- enable when link is ready -->
+            <a href="#" data-placeholder>LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
         </div>
       </div>

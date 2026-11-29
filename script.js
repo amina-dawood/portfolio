@@ -32,27 +32,7 @@ document.addEventListener("keydown", event => {
 });
 phoneLayout.addEventListener("change", () => setMenuOpen(false));
 
-// A full HTTPS destination enables the link. Unfilled links never jump to the top.
-for (const link of document.querySelectorAll("[data-placeholder], [data-demo]")) {
-  let ready = false;
-  try { ready = new URL(link.getAttribute("href")).protocol === "https:"; }
-  catch { /* An empty destination or # is a placeholder. */ }
-
-  if (ready) {
-    link.removeAttribute("aria-disabled");
-    link.removeAttribute("tabindex");
-    link.removeAttribute("title");
-    link.hidden = false;
-  } else {
-    link.setAttribute("aria-disabled", "true");
-    link.tabIndex = -1;
-    link.title = "Link coming soon";
-    link.addEventListener("click", event => event.preventDefault());
-    if (link.hasAttribute("data-demo")) link.hidden = true;
-  }
-}
-
-// Each supplied one-pixel image reserves its final filename for a screenshot.
+// A one-pixel file keeps the placeholder visible until its screenshot is supplied.
 function loadScreenshot(figure) {
   const image = new Image();
   image.alt = figure.dataset.alt;
