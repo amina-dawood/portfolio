@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1244" height="680" viewBox="0 0 622 340" role="img" aria-labelledby="flow-title">
+  <title id="flow-title">AI Meeting Scheduler</title>
+  <style>
+    :root {
+      --ink: #30332d;
+      --panel: #fffdf6;
+      --border: #77796b;
+      --wire: #ad593a;
+      --active: #df8258;
+      --active-ink: #30241d;
+      --dot: #a63d21;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f2efe6;
+        --panel: #32352f;
+        --border: #a7aa9e;
+        --wire: #d9906f;
+        --dot: #ffb489;
+      }
+    }
+    .node { color: var(--ink); }
+    .tile { fill: var(--panel); stroke: var(--border); stroke-width: 2; }
+    .focus { color: var(--active-ink); }
+    .focus .tile { fill: var(--active); stroke: var(--active-ink); }
+    .node text {
+      fill: currentColor;
+      font: 600 22px system-ui, sans-serif;
+      text-anchor: middle;
+    }
+    .glyph {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .port { fill: var(--panel); stroke: var(--wire); stroke-width: 2.5; }
+    .focus .port { fill: var(--active); stroke: var(--active-ink); }
+    .wire { fill: none; stroke: var(--wire); stroke-width: 2.8; stroke-linecap: round; }
+    .traveller { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .arrival { animation: arrive 360ms ease-out var(--at) backwards; }
+      .connection { stroke-dasharray: 1; animation: connect 360ms ease-in-out var(--at) backwards; }
+      .traveller {
+        display: initial;
+        fill: none;
+        stroke: var(--dot);
+        stroke-width: 10;
+        stroke-linecap: round;
+        stroke-dasharray: 0.01 105;
+        animation: travel 7s linear 1.8s infinite both;
+      }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes connect { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes travel {
+        0% { opacity: 0; stroke-dashoffset: 0; }
+        3%, 97% { opacity: 1; }
+        100% { opacity: 0; stroke-dashoffset: -100; }
+      }
+    }
+    #still:target ~ #live { display: none; }
+  </style>
+
+  <defs>
+    <path id="from-request" pathLength="1" d="M145 170H212"/>
+    <path id="to-calendar" pathLength="1" d="M353 170H371Q389 170 389 152V89Q389 71 407 71H418"/>
+    <path id="to-record" pathLength="1" d="M514 125V218"/>
+    <g class="node" id="request">
+      <rect class="tile" x="13" y="116" width="132" height="108" rx="15"/>
+      <g class="glyph">
+        <path d="M60 136h39a6 6 0 0 1 6 6v19a6 6 0 0 1-6 6H75l-11 9v-9h-4a6 6 0 0 1-6-6v-19a6 6 0 0 1 6-6Z"/>
+        <path d="M65 147h29m-29 9h20"/>
+      </g>
+      <text x="79" y="207">Request</text>
+      <circle class="port" cx="145" cy="170" r="4.5"/>
+    </g>
+
+    <g class="node focus" id="openai">
+      <rect class="tile" x="212" y="109" width="141" height="122" rx="17"/>
+      <g class="glyph">
+        <path d="M266 154h8c12 0 8-15 20-15h6m-26 15c12 0 8 15 20 15h6"/>
+        <circle cx="260" cy="154" r="6"/><circle cx="306" cy="139" r="6"/><circle cx="306" cy="169" r="6"/>
+      </g>
+      <text x="282.5" y="209">OpenAI</text>
+      <circle class="port" cx="212" cy="170" r="4.5"/><circle class="port" cx="353" cy="170" r="4.5"/>
+    </g>
+
+    <g class="node" id="calendar">
+      <rect class="tile" x="418" y="17" width="192" height="108" rx="15"/>
+      <g class="glyph">
+        <rect x="490" y="41" width="48" height="36" rx="5"/>
+        <path d="M490 53h48m-37-17v10m26-10v10"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="503" cy="62" r="2"/><circle cx="514" cy="62" r="2"/><circle cx="525" cy="62" r="2"/>
+        <circle cx="503" cy="69" r="2"/><circle cx="514" cy="69" r="2"/>
+      </g>
+      <text x="514" y="108">Google Calendar</text>
+      <circle class="port" cx="418" cy="71" r="4.5"/><circle class="port" cx="514" cy="125" r="4.5"/>
+    </g>
+
+    <g class="node" id="airtable">
+      <rect class="tile" x="418" y="218" width="192" height="108" rx="15"/>
+      <g class="glyph">
+        <rect x="489" y="240" width="50" height="37" rx="5"/>
+        <path d="M489 251h50m-50 13h50m-33-13v26"/>
+      </g>
+      <text x="514" y="309">Airtable</text>
+      <circle class="port" cx="514" cy="218" r="4.5"/>
+    </g>
+  </defs>
+
+  <view id="still" viewBox="650 0 622 340"/>
+  <g id="live" aria-hidden="true">
+    <g class="wire">
+      <use class="connection" style="--at: 180ms" href="#from-request"/>
+      <use class="connection" style="--at: 660ms" href="#to-calendar"/>
+      <use class="connection" style="--at: 1140ms" href="#to-record"/>
+    </g>
+    <!-- The travelling dot passes behind each tile. -->
+    <path class="traveller" pathLength="100" d="M145 170H371Q389 170 389 152V89Q389 71 407 71H496Q514 71 514 89V218"/>
+    <use class="arrival" style="--at: 0ms" href="#request"/>
+    <use class="arrival" style="--at: 480ms" href="#openai"/>
+    <use class="arrival" style="--at: 960ms" href="#calendar"/>
+    <use class="arrival" style="--at: 1440ms" href="#airtable"/>
+  </g>
+
+  <!-- The #still view displays the same drawing without any animation. -->
+  <g transform="translate(650 0)" aria-hidden="true">
+    <g class="wire"><use href="#from-request"/><use href="#to-calendar"/><use href="#to-record"/></g>
+    <use href="#request"/><use href="#openai"/><use href="#calendar"/><use href="#airtable"/>
+  </g>
+</svg>

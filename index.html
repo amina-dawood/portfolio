@@ -17,6 +17,12 @@
   <meta property="og:image:alt" content="Amina Dawood, AI Automation Developer in Lahore, with a diagram of her AI Meeting Scheduler.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/monogram.svg" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem("portfolio-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch { /* The system theme also works without storage. */ }
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -40,12 +46,16 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.3A8.8 8.8 0 0 1 9.7 3.6a9 9 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-flow-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.5"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c6 3 12 3 18 0m-9 1v3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
   </svg>
 
   <header class="site-header">
+    <span class="reading-progress" aria-hidden="true"></span>
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Amina Dawood, back to top">
         <img class="monogram" src="assets/images/monogram.svg" alt="" width="37" height="37">
@@ -53,6 +63,9 @@
       </a>
       <nav aria-label="Main" class="site-nav" id="site-nav">
         <a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#experience">Experience</a>
+        <button class="theme-toggle icon-button" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
       </nav>
       <div class="nav-actions">
         <a class="nav-contact" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
@@ -83,13 +96,16 @@
           <div class="panel-bar">
             <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <span>Workflow preview</span>
-            <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+            <button class="flow-control icon-button" type="button" aria-label="Pause workflow animation" title="Pause workflow animation" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-flow-pause"/></svg>
+            </button>
           </div>
           <div class="workflow-canvas">
-            <img class="workflow-art" src="assets/images/meeting-workflow.webp"
-                 srcset="assets/images/meeting-workflow-640.webp 640w, assets/images/meeting-workflow.webp 1244w"
-                 sizes="(max-width: 420px) calc(100vw - 62px), (max-width: 700px) min(calc(92vw - 26px), 524px), (max-width: 1050px) 42vw, (max-width: 1380px) 39vw, 534px"
-                 width="1244" height="680" alt="A meeting request flows through OpenAI to Google Calendar and Airtable." fetchpriority="high">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/meeting-workflow.svg?static#still">
+              <img class="workflow-art" src="assets/images/meeting-workflow.svg" width="1244" height="680"
+                   alt="A meeting request flows through OpenAI to Google Calendar and Airtable." fetchpriority="high">
+            </picture>
           </div>
           <figcaption class="panel-caption" id="workflow-caption">
             <span><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg> AI Meeting Scheduler</span>
@@ -114,9 +130,16 @@
 
     <section class="projects section-block" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading"><h2 id="projects-title">Projects</h2><span class="heading-rule" aria-hidden="true"></span></div>
-        <div class="projects-grid">
-          <article class="project-card project-featured" id="utility-bill-decoder" aria-labelledby="utility-bill-decoder-title">
+        <div class="section-heading projects-heading">
+          <h2 id="projects-title">Projects</h2><span class="heading-rule" aria-hidden="true"></span>
+          <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" data-filter="all" aria-controls="project-list" aria-pressed="true">All</button>
+            <button type="button" data-filter="ai" aria-controls="project-list" aria-pressed="false">AI tools</button>
+            <button type="button" data-filter="n8n" aria-controls="project-list" aria-pressed="false">n8n workflows</button>
+          </div>
+        </div>
+        <div class="projects-grid" id="project-list">
+          <article class="project-card project-featured" data-category="ai" id="utility-bill-decoder" aria-labelledby="utility-bill-decoder-title">
             <figure class="project-visual has-screenshot">
               <a href="assets/images/utility-bill-decoder.webp" aria-label="Open the full Utility Bill Decoder terminal illustration">
                 <img src="assets/images/utility-bill-decoder.webp" width="1200" height="675" loading="lazy" decoding="async"
@@ -142,9 +165,17 @@
 }</code></pre>
                 <figcaption>Dummy data for illustration</figcaption>
               </figure>
-              <details class="case-details">
+              <details class="case-details decoder-checks">
                 <summary>How the decoder checks its work</summary>
-                <p>It reads each bill twice in parallel. A separate model call resolves disagreements. If readings do not match units, or charges plus taxes do not match the current bill, it reads the bill again.</p>
+                <button class="step-playback" type="button" hidden aria-label="Pause automatic steps">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="pause-mark" d="M8 5v14m8-14v14"/><use class="play-mark" href="#i-play"/></svg>
+                </button>
+                <ol class="decoder-steps" aria-label="Bill validation steps">
+                  <li>Read the bill twice in parallel</li>
+                  <li>Resolve disagreements with a separate model call</li>
+                  <li>Check readings vs units and charges plus taxes vs current bill</li>
+                  <li>Read again if a check fails</li>
+                </ol>
                 <p>Customers can ask questions in plain English. The model writes a math expression and a restricted Python evaluator computes the exact result. The tool includes retries and CSV output.</p>
               </details>
               <h4 class="project-label">Tools</h4>
@@ -168,7 +199,7 @@
             </div>
           </article>
 
-          <article class="project-card project-featured" id="general-qa-agent" aria-labelledby="general-qa-agent-title">
+          <article class="project-card project-featured" data-category="ai" id="general-qa-agent" aria-labelledby="general-qa-agent-title">
             <figure class="project-visual has-screenshot">
               <a href="assets/images/general-qa-agent.webp" aria-label="Open the full General QA Agent screenshot">
                 <img src="assets/images/general-qa-agent.webp" width="1873" height="901" loading="lazy" decoding="async"
@@ -195,22 +226,25 @@
                 <li>TypeScript</li>
                 <li>n8n</li>
               </ul>
+              <div class="qa-demo">
+                <a class="qa-demo-link" href="https://youtu.be/LoGlULliMOk"
+                   data-player="https://www.youtube-nocookie.com/embed/LoGlULliMOk?autoplay=1">
+                  <img src="https://i.ytimg.com/vi/LoGlULliMOk/hqdefault.jpg" alt="" width="480" height="360"
+                       loading="lazy" decoding="async">
+                  <span class="demo-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch 1 min demo</span>
+                </a>
+              </div>
               <div class="project-links">
                 <!-- enable when link is ready -->
                 <a class="project-link" data-placeholder href="#" aria-label="GitHub repository for General QA Agent">
                   <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                   GitHub
                 </a>
-                <!-- enable when link is ready -->
-                <a class="project-link" data-demo href="#" aria-label="Demo video for General QA Agent">
-                  <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
-                  Demo video
-                </a>
               </div>
             </div>
           </article>
 
-          <article class="project-card" id="lead-intelligence-workflow" aria-labelledby="lead-intelligence-workflow-title">
+          <article class="project-card" data-category="n8n" id="lead-intelligence-workflow" aria-labelledby="lead-intelligence-workflow-title">
             <figure class="project-visual has-screenshot">
               <a href="assets/images/lead-intelligence-workflow.webp" aria-label="Open the full Lead Intelligence Workflow screenshot">
                 <img class="lead-preview" src="assets/images/lead-intelligence-workflow.webp" width="1321" height="198"
@@ -244,7 +278,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="ai-meeting-scheduler" aria-labelledby="ai-meeting-scheduler-title">
+          <article class="project-card" data-category="n8n" id="ai-meeting-scheduler" aria-labelledby="ai-meeting-scheduler-title">
             <figure class="project-visual has-screenshot">
               <a href="assets/images/ai-meeting-scheduler.webp" aria-label="Open the full AI Meeting Scheduler screenshot">
                 <img class="scheduler-preview" src="assets/images/ai-meeting-scheduler.webp" width="1258" height="243"
@@ -279,7 +313,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="rag-knowledge-base-assistant" aria-labelledby="rag-knowledge-base-assistant-title">
+          <article class="project-card" data-category="n8n" id="rag-knowledge-base-assistant" aria-labelledby="rag-knowledge-base-assistant-title">
             <figure class="project-visual has-screenshot">
               <a href="assets/images/rag-knowledge-base-assistant.webp" aria-label="Open the full RAG Knowledge Base Assistant screenshot">
                 <img src="assets/images/rag-knowledge-base-assistant.webp" width="630" height="222"
@@ -383,5 +417,21 @@
   <footer class="site-footer">
     <div class="container footer-inner"><a class="footer-name" href="#top"><img class="monogram" src="assets/images/monogram.svg" alt="" width="28" height="28">Amina Dawood</a><a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></div>
   </footer>
+  <dialog class="screenshot-viewer" aria-label="Full-size project screenshot">
+    <div class="viewer-tools">
+      <button type="button" class="viewer-zoom-out" aria-label="Zoom out">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6"/></svg>
+      </button>
+      <button type="button" class="viewer-zoom-in" aria-label="Zoom in">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg>
+      </button>
+      <button type="button" class="viewer-close" aria-label="Close screenshot" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="viewer-stage">
+      <div class="viewer-pan" role="region" aria-label="Screenshot" tabindex="0"></div>
+    </div>
+  </dialog>
 </body>
 </html>

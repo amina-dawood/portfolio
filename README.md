@@ -18,7 +18,16 @@ Export each screenshot as WebP and save it at the matching path below. Use dummy
 | AI Meeting Scheduler | `assets/images/ai-meeting-scheduler.webp` |
 | RAG Knowledge Base Assistant | `assets/images/rag-knowledge-base-assistant.webp` |
 
-Each card links to its full-size image. When replacing one, update its `alt`, `width` and `height` in `index.html`. The Utility Bill Decoder image illustrates the dummy JSON under **Sample output**.
+Each card opens its full-size image in a lightbox. When replacing one, update its `alt`, `width` and `height` in `index.html`. The Utility Bill Decoder image illustrates the dummy JSON under **Sample output**.
+
+## Page interactions
+
+- The General QA Agent demo shows a YouTube thumbnail. Clicking **Watch 1 min demo** loads the privacy-enhanced player. Opening `index.html` directly uses the YouTube watch link.
+- The hero draws the meeting workflow and loops a dot along the connections. The control in the preview pauses it.
+- Sections and cards reveal on scroll. The top bar shows reading progress, and the navigation highlights the current section.
+- Filter projects by **All**, **AI tools** or **n8n workflows**. Open a screenshot to zoom or pan. Close it with the X, Escape or an outside click.
+- The four bill checks advance every three seconds while visible. Selecting a step stops the rotation.
+- The theme follows the system until you choose light or dark in the navigation. Reduced motion disables animated reveals, hover lifts, fades, workflow movement and automatic step changes.
 
 ## Add project and profile links
 
