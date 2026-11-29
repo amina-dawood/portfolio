@@ -18,7 +18,7 @@ Export each screenshot as WebP and save it at the matching path below. Use dummy
 | AI Meeting Scheduler | `assets/images/ai-meeting-scheduler.webp` |
 | RAG Knowledge Base Assistant | `assets/images/rag-knowledge-base-assistant.webp` |
 
-For cards with a placeholder, replace the one-pixel file and update the figure's `data-alt` in `index.html`. For cards that already show a screenshot, update the image's `alt`, `width` and `height` if you replace it. Reload the page to check the result.
+Each card links to its full-size image. When replacing one, update its `alt`, `width` and `height` in `index.html`. The Utility Bill Decoder image illustrates the dummy JSON under **Sample output**.
 
 ## Add project and profile links
 

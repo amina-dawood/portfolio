@@ -32,30 +32,7 @@ document.addEventListener("keydown", event => {
 });
 phoneLayout.addEventListener("change", () => setMenuOpen(false));
 
-// A one-pixel file keeps the placeholder visible until its screenshot is supplied.
-function loadScreenshot(figure) {
-  const image = new Image();
-  image.alt = figure.dataset.alt;
-  image.decoding = "async";
-  image.onload = () => {
-    if (image.naturalWidth <= 1) return;
-    figure.classList.add("has-screenshot");
-    figure.replaceChildren(image);
-  };
-  image.src = figure.dataset.screenshot;
-}
-
-const figures = document.querySelectorAll("[data-screenshot]");
 if ("IntersectionObserver" in window) {
-  const images = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      images.unobserve(entry.target);
-      loadScreenshot(entry.target);
-    }
-  }, { rootMargin: "250px" });
-  figures.forEach(figure => images.observe(figure));
-
   const navLinks = navigation.querySelectorAll("a");
   const sections = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -67,6 +44,4 @@ if ("IntersectionObserver" in window) {
     }
   }, { rootMargin: "-18% 0px -81% 0px" });
   document.querySelectorAll("main section").forEach(section => sections.observe(section));
-} else {
-  figures.forEach(loadScreenshot);
 }
