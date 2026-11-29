@@ -207,16 +207,16 @@
               </a>
             </figure>
             <div class="project-content">
-              <p class="project-meta">Conversational API testing</p>
+              <p class="project-meta">Requirements-based testing</p>
               <h3 id="general-qa-agent-title">General QA Agent</h3>
               <h4 class="project-label">Problem</h4>
-              <p>A single API request misses what happens when someone gives a partial answer, enters invalid data or changes their mind.</p>
+              <p>A task can be marked done while a feature still misses a requirement. A booking bot might handle a simple request but lose its place when a customer asks a question halfway through.</p>
               <h4 class="project-label">What I built</h4>
-              <p>I built a platform that turns uploaded requirements into test suites for any configurable API or webhook. An AI user simulator remembers earlier turns and tests partial answers, invalid inputs and corrections.</p>
+              <p>I built a QA tool that turns completed project tasks and their acceptance criteria into a test plan. A tester can check chatbot conversations, APIs and workflows, or review source code. They approve the plan before running it.</p>
               <details class="case-details">
                 <summary>Testing and dashboard details</summary>
-                <p>Each test runs in isolation with deterministic checks. Regression safeguards cover 20+ test runs.</p>
-                <p>A FastAPI backend powers a React and TypeScript dashboard where you can approve suites, pause and resume runs, and evaluate results. An n8n workflow provides the demo integration.</p>
+                <p>The dashboard links results to the original task and requirement. A tester can see what passed, what failed and what was blocked, then open the evidence for a closer look.</p>
+                <p>Standalone chatbot tests can also start from uploaded requirements. In the n8n booking demo, a simulated customer can ask about services while the bot is waiting for a date. The tester can read the exchange to see whether the bot answers and asks for the date again.</p>
               </details>
               <h4 class="project-label">Tools</h4>
               <ul class="chips" aria-label="Tools used for General QA Agent">
